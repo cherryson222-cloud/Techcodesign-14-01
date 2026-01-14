@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transforme seu corpo na FitForce Gym. Ganhe 1 semana grátis + treino personalizado. Treinadores especialistas, equipamentos modernos, resultados garantidos.">
+    <meta name="keywords" content="academia perto de mim, centro fitness, personal trainer, aulas em grupo, musculação">
+    <title>FitForce Gym - Transforme Seu Corpo Hoje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #000;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: padding 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 2px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FF0000;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #FF0000;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+            filter: brightness(0.6);
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, #000 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 0, 0.15);
+            color: #FF0000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            text-transform: uppercase;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            color: #fff;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .text-highlight {
+            color: #FF0000;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 50px;
+            color: #e0e0e0;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: #FF0000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #cc0000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 3px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.7;
+        }
+
+        .scroll-down span {
+            width: 15px;
+            height: 15px;
+            border-bottom: 2px solid #fff;
+            border-right: 2px solid #fff;
+            transform: rotate(45deg);
+            animation: scrollAnim 2s infinite;
+        }
+
+        .scroll-down span:nth-child(2) { animation-delay: 0.2s; }
+        .scroll-down span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes scrollAnim {
+            0% { opacity: 0; transform: rotate(45deg) translate(-10px, -10px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: rotate(45deg) translate(10px, 10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #FF0000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #FF0000;
+            margin: 15px auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #111;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid #FF0000;
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            background: #1a1a1a;
+        }
+
+        .feature-item i {
+            color: #FF0000;
+            font-size: 20px;
+        }
+
+        .feature-item span {
+            font-weight: 600;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        .about-stats-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: #FF0000;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        .reveal-on-scroll {
+            opacity: 0;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            animation: fadeInUpSmooth 0.8s ease-out backwards;
+        }
+
+        @keyframes fadeInUpSmooth {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-features .feature-item:nth-child(1) { animation-delay: 0.1s; }
+        .about-features .feature-item:nth-child(2) { animation-delay: 0.2s; }
+        .about-features .feature-item:nth-child(3) { animation-delay: 0.3s; }
+        .about-features .feature-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image-wrapper {
+                height: 300px;
+                order: -1;
+                margin-bottom: 30px;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            background: #000;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #111;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            border: 1px solid #222;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            border-color: #FF0000;
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+            background: linear-gradient(145deg, #1a0000 0%, #000 100%);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #fff;
+            background: #FF0000;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(180deg);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: #0a0a0a;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border-color: #FF0000;
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.3);
+        }
+
+        .pricing-card.popular:before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FF0000;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FF0000;
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: 900;
+            color: #FF0000;
+            margin-bottom: 10px;
+        }
+
+        .price span {
+            font-size: 20px;
+            color: #aaa;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            color: #ccc;
+        }
+
+        .pricing-features li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            color: #FF0000;
+            font-weight: 900;
+            margin-right: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #000;
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: #111;
+            padding: 50px;
+            border-radius: 20px;
+            border-left: 5px solid #FF0000;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #FF0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .author-info h4 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .stars {
+            color: #FF0000;
+            font-size: 20px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #0a0a0a;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF0000;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            color: #FF0000;
+            width: 40px;
+            text-align: center;
+        }
+
+        .info-text h4 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            color: #aaa;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            animation: bounce 2s infinite;
+            z-index: 999;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Tech CoDesign Section */
+        .tech-section {
+            padding: 80px 0;
+            background: #000;
+            position: relative;
+        }
+
+        .tech-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(to right, #111, #000);
+            border: 1px solid #FF0000;
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .tech-icon-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 50%;
+            margin-bottom: 25px;
+        }
+
+        .tech-icon-container i {
+            font-size: 32px;
+            color: #FF0000;
+            animation: pulse-soft 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); text-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+        }
+
+        .tech-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tech-title span {
+            color: #FF0000;
+        }
+
+        .tech-desc {
+            font-size: 18px;
+            color: #9ca3af;
+            margin-bottom: 35px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .tech-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #fff;
+            color: #000;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .tech-btn:hover {
+            background: #FF0000;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 0 30px;
+            border-top: 2px solid #FF0000;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #FF0000;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #FF0000;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">FITFORCE</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">INÍCIO</a></li>
+                <li><a href="#about">SOBRE</a></li>
+                <li><a href="#services">MODALIDADES</a></li>
+                <li><a href="#pricing">PLANOS</a></li>
+                <li><a href="#testimonials">DEPOIMENTOS</a></li>
+                <li><a href="#contact">CONTATO</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="badge">Transformação Total</div>
+            <h1>Supere <br><span class="text-highlight">Seus Limites</span></h1>
+            <p>Sua melhor versão começa aqui. 7 dias grátis + Consultoria Exclusiva.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Começar Agora <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+                <a href="#pricing" class="btn btn-secondary"><i class="fas fa-play" style="margin-right: 10px;"></i> Ver Planos</a>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Nossa Essência</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Mais que uma academia, um estilo de vida.</h3>
+                    <p>Desde 2010, a FitForce redefine o conceito de treinamento. Não vendemos apenas acesso a equipamentos; entregamos transformação, saúde e performance. Nossa metodologia une ciência esportiva, tecnologia de ponta e um ambiente motivador.</p>
+                    <p>Seja você um atleta de elite ou alguém dando o primeiro passo, nossa estrutura foi desenhada para extrair o seu máximo potencial.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item reveal-on-scroll">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Equipamentos Premium</span>
+                        </div>
+                        <div class="feature-item reveal-on-scroll">
+                            <i class="fas fa-snowflake"></i>
+                            <span>Ambiente Climatizado</span>
+                        </div>
+                        <div class="feature-item reveal-on-scroll">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>App Exclusivo</span>
+                        </div>
+                        <div class="feature-item reveal-on-scroll">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Avaliação Bioimpedância</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image-wrapper reveal-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" alt="FitForce Gym">
+                    <div class="stats about-stats-overlay">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Membros Ativos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Treinadores</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">Histórias</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Modalidades Exclusivas</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h3>Treino de Força</h3>
+                    <p>Área de musculação completa com equipamentos biomecânicos de última geração para hipertrofia e força.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire-alt"></i></div>
+                    <h3>CrossFit</h3>
+                    <p>Box oficial com WODs desafiadores que combinam ginástica, LPO e cardio em alta intensidade.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Yoga e Flexibilidade</h3>
+                    <p>Conecte corpo e mente. Aulas focadas em mobilidade, respiração e recuperação muscular ativa.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-running"></i></div>
+                    <h3>Cardio HIIT</h3>
+                    <p>Explosão calórica. Treinos intervalados projetados para acelerar seu metabolismo por até 48h.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user-ninja"></i></div>
+                    <h3>Personal Trainer</h3>
+                    <p>Acelere seus resultados com acompanhamento 100% dedicado e planejamento estratégico de treino.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-carrot"></i></div>
+                    <h3>Nutrição</h3>
+                    <p>Potencialize seu desempenho com planos alimentares focados em seus objetivos metabólicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Invista em Você</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="price">R$149<span>/mês</span></div>
+                    <ul class="pricing-features">
+                        <li>Acesso aos equipamentos</li>
+                        <li>Acesso ao vestiário</li>
+                        <li>2 aulas em grupo por semana</li>
+                        <li>Acesso ao app móvel</li>
+                        <li>Avaliação física gratuita</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Escolher Básico</a>
+                </div>
+                <div class="pricing-card popular">
+                    <h3>Premium</h3>
+                    <div class="price">R$249<span>/mês</span></div>
+                    <ul class="pricing-features">
+                        <li>Acesso ilimitado à academia</li>
+                        <li>Aulas em grupo ilimitadas</li>
+                        <li>2 sessões de personal trainer</li>
+                        <li>Consulta nutricional</li>
+                        <li>Passes de convidado (2/mês)</li>
+                        <li>Reserva prioritária</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Quero Ser Premium</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Elite</h3>
+                    <div class="price">R$399<span>/mês</span></div>
+                    <ul class="pricing-features">
+                        <li>Tudo do Premium</li>
+                        <li>8 sessões de personal trainer</li>
+                        <li>Planos alimentares personalizados</li>
+                        <li>Análise de composição corporal</li>
+                        <li>Passes de convidado ilimitados</li>
+                        <li>Acesso a recuperação e spa</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Escolher Elite</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 18px; color: #FF0000;">💎 Economize 20% nos Planos Anuais</p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Resultados Reais</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "A FitForce transformou completamente minha vida. Perdi 18kg em 6 meses e ganhei uma confiança que não sabia que tinha. Os treinadores são incrivelmente solidários e a comunidade é incrível!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">SM</div>
+                        <div class="author-info">
+                            <h4>Sarah Martinez</h4>
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Melhor investimento em academia que já fiz. As sessões de personal trainer me ajudaram a superar platôs em que estava preso há anos. Agora estou mais forte do que nunca aos 45!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">JT</div>
+                        <div class="author-info">
+                            <h4>James Thompson</h4>
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "A variedade de aulas me mantém motivada. Já tentei de tudo, de HIIT a yoga, e cada instrutor traz uma energia incrível. Isso não é apenas uma academia—é uma família fitness."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">EP</div>
+                        <div class="author-info">
+                            <h4>Emily Parker</h4>
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Fale Conosco</h2>
+            <div class="contact-content">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Obrigado! Entraremos em contato em até 24 horas.');">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Seu Telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" placeholder="Conte-nos sobre seus objetivos fitness..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Solicitar VIP Pass</button>
+                </form>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Visite-nos</h4>
+                            <p>00000</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Ligue para Nós</h4>
+                            <p>00000</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>Horários</h4>
+                            <p>Seg-Sex: 05h - 23h<br>Sáb-Dom: 07h - 21h</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-certificate"></i></div>
+                        <div class="info-text">
+                            <h4>Treinadores Certificados NASM</h4>
+                            <p>Todos os nossos treinadores possuem certificações profissionais</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/00000" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Tech CoDesign Disclaimer Section -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="tech-card">
+                <div class="tech-icon-container">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h2 class="tech-title">
+                    Modelo Desenvolvido por <span>Tech CoDesign</span>
+                </h2>
+                <p class="tech-desc">
+                    Este site é um modelo demonstrativo criado para ilustrar o potencial de uma presença digital profissional para academias. Design moderno, alta performance e foco em conversão.
+                </p>
+                <a href="#" class="tech-btn">
+                    <i class="fas fa-chart-line"></i>
+                    Solicitar Projeto Similar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">FITFORCE</div>
+                    <p style="margin-top: 20px; color: #aaa; line-height: 1.6;">Transformando vidas através do movimento. Junte-se à comunidade que mais cresce na cidade.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#services">Modalidades</a></li>
+                        <li><a href="#pricing">Planos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#contact">Fale Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Siga-nos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 FitForce Gym. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Animate stats on scroll
+        const animateStats = () => {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                const increment = target / 100;
+                let current = 0;
+                
+                const suffix = stat.textContent.replace(/[0-9]/g, '');
+                
+                const updateCount = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.ceil(current) + suffix;
+                        setTimeout(updateCount, 20);
+                    } else {
+                        stat.textContent = target + suffix;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger animation when stats section is in view
+        window.addEventListener('scroll', () => {
+            const statsSection = document.querySelector('.stats');
+            if (statsSection && window.scrollY + window.innerHeight > statsSection.offsetTop) {
+                animateStats();
+                // Remove listener to run only once
+                window.removeEventListener('scroll', arguments.callee);
+            }
+        });
+
+        // Intersection Observer for smooth animations
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Parallax effect for Hero section
+        const heroBg = document.querySelector('.hero-bg');
+        const updateParallax = () => {
+            const scrollPosition = window.scrollY;
+            if (heroBg && scrollPosition <= window.innerHeight) {
+                heroBg.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+            }
+        };
+        window.addEventListener('scroll', updateParallax);
+        updateParallax();
+    </script>
+
+    <!-- Botão Voltar Flutuante -->
+    <a href="portfolio-categories.html" class="back-float-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+    </a>
+    <style>
+        .back-float-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+        .back-float-btn:hover {
+            transform: translateX(-5px);
+            background: #ff0000;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech CoDesign | Agency </title>
+    <link rel="icon" href="https://i.ibb.co/XZ6LTnsc/Logotipo-TECHCODESIGN-13-Jan-2026-at-15-14-58-356.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+</head>
+
+<body>
+    <!-- Background Animado -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="gradient-orb orb-4"></div>
+    </div>
+
+    <!-- Cursor Animado -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="https://i.ibb.co/XZ6LTnsc/Logotipo-TECHCODESIGN-13-Jan-2026-at-15-14-58-356.jpg" alt="Logo Tech CoDesign" style="height: 30px; width: auto;">
+            </a>
+            <div class="nav-links">
+                <a href="#about">Sobre</a>
+                <a href="#focus">Foco</a>
+                <a href="#skills">Habilidades</a>
+                <a href="pl3-portfolio.html" id="portfolio-nav-link">Modelos</a>
+                <a href="#contact" class="nav-cta">Contato</a>
+            </div>
+        </div>
+        
+        <!-- Ícone do Menu Hambúrguer (Adicionado) -->
+        <div class="menu-toggle" id="menu-toggle">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Navegação Móvel (Adicionada) -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#about" class="mobile-link">Sobre</a>
+            <a href="#focus" class="mobile-link">Foco</a>
+            <a href="#skills" class="mobile-link">Habilidades</a>
+            <a href="pl3-portfolio.html" class="mobile-link">Portfólio</a>
+            <a href="#contact" class="mobile-link nav-cta">Contato</a>
+        </div>
+    </nav>
+
+    <!-- NOVA About Section (Terminal Layout) -->
+    <section id="about" class="about-section-new">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="btn-term close"></span>
+                    <span class="btn-term minimize"></span>
+                    <span class="btn-term maximize"></span>
+                </div>
+                <div class="terminal-title">Agency</div>
+            </div>
+            <div class="terminal-body">
+                <div id="terminal-content">
+                    <!-- O conteúdo será injetado aqui via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- ============ SEÇÃO DE ÁREAS DE FOCO ============ -->
+    <!-- ================================================== -->
+    <section id="focus">
+        <div class="section-header">
+            <h2 class="section-title">Nossos serviços</h2>
+        </div>
+
+        <div class="focus-grid">
+            <!-- Card de Design e Branding -->
+            <div class="focus-card scroll-reveal" style="animation: float-neon 6s ease-in-out infinite;">
+                <div class="focus-header">
+                    <i class="focus-icon fas fa-layer-group"></i>
+                    <h3 class="focus-title" style="font-weight: 700;">Design e Branding</h3>
+                </div>
+                <p class="focus-description">
+                    Criação completa de identidade visual, incluindo manual da marca. Oferecemos combos exclusivos de Identidade Visual + 2 meses de postagens estratégicas para redes sociais.
+                </p>
+                <div class="focus-tags">
+                    <span class="focus-tag">Identidade Visual</span>
+                    <span class="focus-tag">Manual da Marca</span>
+                    <span class="focus-tag">Social Media</span>
+                    <span class="focus-tag">Design Estratégico</span>
+                </div>
+            </div>
+
+            <!-- Card de Criação de Sites -->
+            <div class="focus-card scroll-reveal" style="animation: float-neon 6s ease-in-out infinite 1s;">
+                <div class="focus-header">
+                    <i class="focus-icon fas fa-laptop-code"></i>
+                    <h3 class="focus-title" style="font-weight: 700;">Criação de Sites e Landing Pages</h3>
+                </div>
+                <p class="focus-description">
+                    Desenvolvimento de sites personalizados do zero, alinhados à sua identidade visual. Também oferecemos modelos prontos para quem busca praticidade e um investimento mais acessível.
+                </p>
+                <div class="focus-tags">
+                    <span class="focus-tag">Sites Personalizados</span>
+                    <span class="focus-tag">Landing Pages</span>
+                    <span class="focus-tag">Modelos Prontos</span>
+                    <span class="focus-tag">Alta Conversão</span>
+                </div>
+            </div>
+
+            <!-- Card de Criação de Aplicativos -->
+            <div class="focus-card scroll-reveal" style="animation: float-neon 6s ease-in-out infinite 2s;">
+                <div class="focus-header">
+                    <i class="focus-icon fas fa-microchip"></i>
+                    <h3 class="focus-title" style="font-weight: 700;">Criação de Aplicativos</h3>
+                </div>
+                <p class="focus-description">
+                    Desenvolvimento de aplicativos sob medida para atender às necessidades da sua empresa, seja para automação de processos, gestão interna ou vendas online.
+                </p>
+                <div class="focus-tags">
+                    <span class="focus-tag">Apps iOS/Android</span>
+                    <span class="focus-tag">Automação</span>
+                    <span class="focus-tag">Gestão</span>
+                    <span class="focus-tag">Soluções Mobile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <h2 class="section-title">Ferramentas & <span class="gradient-text">Tecnologias</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-javascript-plain skill-icon"></i>
+                <p class="skill-name">JavaScript</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-react-original skill-icon"></i>
+                <p class="skill-name">React</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-vuejs-plain skill-icon"></i>
+                <p class="skill-name">Vue.js</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-html5-plain skill-icon"></i>
+                <p class="skill-name">HTML5</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-css3-plain skill-icon"></i>
+                <p class="skill-name">CSS3</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-nodejs-plain skill-icon"></i>
+                <p class="skill-name">Node.js</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-figma-plain skill-icon"></i>
+                <p class="skill-name">Figma</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-wordpress-plain skill-icon"></i>
+                <p class="skill-name">WordPress</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-photoshop-plain skill-icon"></i>
+                <p class="skill-name">Adobe Photoshop</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-illustrator-plain skill-icon"></i>
+                <p class="skill-name">Adobe Illustrator</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-react-original skill-icon"></i>
+                <p class="skill-name">React Native</p>
+            </div>
+            <div class="skill-card scroll-reveal">
+                <i class="devicon-firebase-plain skill-icon"></i>
+                <p class="skill-name">Firebase</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <h2 class="section-title">Modelos de <span class="text-secondary">Sites</span></h2>
+        </div>
+
+        <!-- Novo Layout da Chamada para Ação do Portfólio -->
+        <div class="projects-cta-layout">
+            <div class="cta-content">
+                <h3 class="cta-title" style="font-weight: 700;">Escolha o modelo ideal para o seu negócio</h3>
+                <p class="cta-description">
+                    Navegue por nossa coleção de modelos de sites profissionais e otimizados. Temos soluções prontas para Academias, Advocacia, Contabilidade e Personal Trainers.
+                </p>
+                <a href="portfolio-categories.html" id="portfolio-cta-btn" class="btn btn-primary">
+                    <span>Ver Categorias</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="cube-container">
+                <div class="cube">
+                    <div class="cube__face cube__face--front"><i class="devicon-react-original"></i></div>
+                    <div class="cube__face cube__face--back"><i class="devicon-javascript-plain"></i></div>
+                    <div class="cube__face cube__face--right"><i class="devicon-html5-plain"></i></div>
+                    <div class="cube__face cube__face--left"><i class="devicon-css3-plain"></i></div>
+                    <div class="cube__face cube__face--top"><i class="devicon-figma-plain"></i></div>
+                    <div class="cube__face cube__face--bottom"><i class="devicon-nodejs-plain"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <p class="section-label" style="font-weight: 700;">Contato</p>
+            <h2 class="section-title">Vamos Trabalhar <span class="gradient-text">Juntos</span></h2>
+        </div>
+        <div class="contact-wrapper scroll-reveal">
+            <form class="contact-form" id="contactForm">
+                <!-- Barra de Progresso -->
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">Informações</div>
+                    <div class="progress-step" data-step="2">Detalhes</div>
+                    <div class="progress-step" data-step="3">Enviar</div>
+                </div>
+
+                <!-- Etapa 1: Informações Básicas -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="name" placeholder=" " required>
+                        <label for="name" class="form-label">Seu nome</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" id="email" placeholder=" " required>
+                        <label for="email" class="form-label">Seu melhor email</label>
+                    </div>
+                    <button type="button" class="form-button next-btn">Avançar <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Etapa 2: Detalhes do Projeto -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <textarea class="form-input" id="message" placeholder=" " required></textarea>
+                        <label for="message" class="form-label">Conte-me sobre sua ideia</label>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="form-button-secondary prev-btn"><i class="fas fa-arrow-left"></i> Voltar</button>
+                        <button type="button" class="form-button next-btn">Revisar <i class="fas fa-check"></i></button>
+                    </div>
+                </div>
+
+                <!-- Etapa 3: Envio -->
+                <div class="form-step" id="step-3">
+                    <h3 class="review-title" style="font-weight: 700;">Tudo pronto!</h3>
+                    <p class="review-text">Clique abaixo para enviar sua mensagem. Responderemos o mais breve possível!</p>
+                    <div class="form-navigation">
+                        <button type="button" class="form-button-secondary prev-btn"><i class="fas fa-arrow-left"></i> Voltar</button>
+                        <button type="submit" class="form-button">
+                        <span>Enviar Mensagem</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://www.instagram.com/" class="social-link instagram" target="_blank" style="--social-color: #E1306C;" data-tooltip="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/tech-codesign/people/?viewAsMember=true" class="social-link" target="_blank" style="--social-color: #0A66C2;" data-tooltip="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:rafaellawxt@gmail.com" class="social-link" target="_blank" style="--social-color: #EA4335;" data-tooltip="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://wa.me/5581996273630" class="social-link" target="_blank" style="--social-color: #25D366;" data-tooltip="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <p class="copyright">© 2026 Tech CoDesign. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox/Modal para Imagens de Projeto -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

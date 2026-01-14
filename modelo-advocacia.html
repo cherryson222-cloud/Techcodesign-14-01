@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almeida & Barros Advogados Associados</title>
+    <meta name="description" content="Escritório de advocacia empresarial premium com excelência em direito corporativo, trabalhista, cível e consultoria jurídica estratégica.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Empresarial Premium */
+            --black-primary: #000000;
+            --black-soft: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --dark-gray: #2A2A2A;
+            --medium-gray: #404040;
+            --light-gray: #6B7280;
+            --silver: #9CA3AF;
+            --platinum: #E5E7EB;
+            --white: #FFFFFF;
+            
+            /* Acentos Premium */
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8941F;
+            --accent-blue: #1E40AF;
+            --accent-green: #059669;
+            
+            /* Gradientes Sofisticados */
+            --gradient-dark: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+            --gradient-charcoal: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            --gradient-overlay: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.9) 100%);
+            
+            /* Sombras Premium */
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --shadow-strong: 0 15px 50px rgba(0, 0, 0, 0.25);
+            --shadow-gold: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header Premium */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo .accent {
+            color: var(--gold-primary);
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: -2px;
+        }
+
+        /* Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-toggle:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .menu-toggle:hover::before {
+            left: 100%;
+        }
+
+        /* Navigation Menu */
+        #main-nav {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            background-color: var(--gold-primary);
+            color: var(--black-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-link::after {
+            display: none;
+        }
+
+        .nav-link:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-cta {
+            background: var(--gradient-gold) !important;
+            color: var(--black-primary) !important;
+            padding: 0.8rem 1.8rem !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.3) !important;
+            color: var(--black-primary) !important;
+            background: var(--gold-primary) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hero Card Premium */
+        .hero-card {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--gold-primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-card p {
+            color: var(--silver);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-checklist {
+            list-style: none;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--platinum);
+            padding: 0.5rem 0;
+        }
+
+        .hero-checklist li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 150, 105, 0.1);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-primary);
+            padding: 1.2rem 2.5rem;
+            border: 2px solid var(--gold-primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-primary);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-outline:hover::before {
+            left: 0;
+        }
+
+        .btn-outline:hover {
+            color: var(--black-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--silver);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge span {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(5, 150, 105, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-alt {
+            background: linear-gradient(135deg, #F8F9FA 0%, #F1F3F4 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--light-gray);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            margin-bottom: 1.8rem;
+            line-height: 1.8;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .pill {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pill:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+            transform: translateY(-3px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Metrics Grid */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .metric-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--platinum);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-gold);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--gold-primary);
+        }
+
+        .metric-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .metric-detail {
+            font-size: 0.95rem;
+            color: var(--light-gray);
+            line-height: 1.6;
+        }
+
+        /* Areas Grid */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .area-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--platinum);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .area-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .area-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .area-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--gold-primary);
+        }
+
+        .area-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--charcoal);
+        }
+
+        .area-card p {
+            font-size: 1.05rem;
+            color: var(--light-gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .area-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .area-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--medium-gray);
+            padding: 0.3rem 0;
+        }
+
+        .area-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .area-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black-primary);
+            color: var(--silver);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .about-grid,
+            .clients,
+            .contato-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .areas-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            #main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                border-top: 1px solid rgba(212, 175, 55, 0.3);
+            }
+
+            #main-nav.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .areas-grid,
+            .testimonials-grid,
+            .team-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                padding: 2rem;
+            }
+
+            .form {
+                padding: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão Voltar Flutuante -->
+    <a href="portfolio-categories.html" class="back-float-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+    </a>
+    <style>
+        .back-float-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(212, 175, 55, 0.9);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .back-float-btn:hover {
+            transform: translateX(-5px);
+            background: #B8941F;
+            color: #fff;
+        }
+    </style>
+
+    <main>
+        <!-- Hero Card Section -->
+        <section style="padding: 8rem 0 6rem; background: var(--gradient-dark);">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: center;">
+                    <div style="color: var(--white);">
+                        <h1 style="font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--white) 0%, var(--gold-primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            Assessoria jurídica sob medida para empresas e pessoas físicas
+                        </h1>
+                        <p style="font-size: 1.3rem; color: var(--silver); margin-bottom: 2rem;">
+                            Atuação em Direito Empresarial, Trabalhista, Cível, Família, Imobiliário, Penal e Consultivo,
+                            com foco em prevenção de riscos, defesa estratégica e soluções jurídicas claras.
+                        </p>
+                    </div>
+
+                    <aside class="hero-card">
+                        <div>
+                            <h2>Análise inicial de caso</h2>
+                            <p>Envie um breve resumo da sua situação e receba um contato de um dos nossos advogados.</p>
+                            <ul class="hero-checklist">
+                                <li>Avaliação preliminar da viabilidade jurídica</li>
+                                <li>Indicação da área de atuação adequada</li>
+                                <li>Proposta personalizada de honorários</li>
+                            </ul>
+                            <a href="#contato" class="btn-outline">Quero enviar meu caso</a>
+                        </div>
+                        <div class="hero-badge">
+                            <span></span> OAB/SP e OAB/RJ • Atuação em todo o território nacional.
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Section -->
+        <section class="section" id="sobre">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Sobre o escritório Almeida & Barros</h2>
+                        <p>
+                            O Almeida & Barros Advogados Associados é um escritório full service com atuação integrada em
+                            Direito Empresarial, Trabalhista, Cível, Família, Imobiliário, Penal e Consultivo, atendendo
+                            empresas e pessoas físicas em todo o país.
+                        </p>
+                        <p>
+                            Com equipes dedicadas por área de atuação, combinamos experiência prática, atualização constante
+                            da jurisprudência e atendimento próximo ao cliente, oferecendo soluções jurídicas técnicas e
+                            linguagem acessível para tomada de decisão.
+                        </p>
+                        <div class="pill-list">
+                            <span class="pill">Direito Empresarial</span>
+                            <span class="pill">Direito Trabalhista</span>
+                            <span class="pill">Direito Cível e Família</span>
+                            <span class="pill">Direito Imobiliário</span>
+                            <span class="pill">Direito Penal</span>
+                            <span class="pill">Consultoria preventiva</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics">
+                        <article class="metric-card">
+                            <span class="metric-number">15+</span>
+                            <span class="metric-label">anos de atuação</span>
+                            <p class="metric-detail">Experiência consolidada em advocacia empresarial e contencioso complexo.</p>
+                        </article>
+                        <article class="metric-card">
+                            <span class="metric-number">300+</span>
+                            <span class="metric-label">clientes ativos</span>
+                            <p class="metric-detail">Empresas, executivos e famílias atendidos de forma recorrente.</p>
+                        </article>
+                        <article class="metric-card">
+                            <span class="metric-number">1.500+</span>
+                            <span class="metric-label">processos conduzidos</span>
+                            <p class="metric-detail">Atuação em diferentes tribunais e instâncias administrativas.</p>
+                        </article>
+                        <article class="metric-card">
+                            <span class="metric-number">4</span>
+                            <span class="metric-label">unidades físicas</span>
+                            <p class="metric-detail">São Paulo, Rio de Janeiro, Brasília e atuação 100% digital.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Áreas Section -->
+        <section class="section section-alt" id="areas">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Áreas de atuação</h2>
+                    <p>
+                        Cobertura completa das principais áreas do Direito para atender empresas e pessoas físicas,
+                        de forma preventiva e contenciosa.
+                    </p>
+                </header>
+
+                <div class="areas-grid">
+                    <article class="area-card">
+                        <h3>Direito Empresarial</h3>
+                        <p>Atuação consultiva e contenciosa para empresas de diversos portes e segmentos.</p>
+                        <ul class="area-list">
+                            <li>Contratos empresariais e societários</li>
+                            <li>Conflitos entre sócios e governança</li>
+                            <li>Reorganizações e operações societárias</li>
+                            <li>Propriedade intelectual e marcas</li>
+                        </ul>
+                        <span class="area-tag">Empresas & negócios</span>
+                    </article>
+
+                    <article class="area-card">
+                        <h3>Direito Trabalhista</h3>
+                        <p>Defesa e consultoria estratégica para empresas e profissionais.</p>
+                        <ul class="area-list">
+                            <li>Defesa em reclamações trabalhistas</li>
+                            <li>Elaboração e revisão de contratos de trabalho</li>
+                            <li>Consultoria em rotinas de RH e compliance</li>
+                            <li>Negociações coletivas e acordos</li>
+                        </ul>
+                        <span class="area-tag">Relações de trabalho</span>
+                    </article>
+
+                    <article class="area-card">
+                        <h3>Direito Cível e Família</h3>
+                        <p>Atuação em conflitos patrimoniais e familiares, com enfoque na solução adequada para cada caso.</p>
+                        <ul class="area-list">
+                            <li>Ações de indenização e responsabilidade civil</li>
+                            <li>Contratos civis e cobranças</li>
+                            <li>Divórcio, guarda, pensão alimentícia</li>
+                            <li>Inventário, partilha e sucessões</li>
+                        </ul>
+                        <span class="area-tag">Patrimônio & família</span>
+                    </article>
+
+                    <article class="area-card">
+                        <h3>Direito Imobiliário</h3>
+                        <p>Segurança jurídica para transações e disputas envolvendo imóveis urbanos e rurais.</p>
+                        <ul class="area-list">
+                            <li>Compra e venda de imóveis</li>
+                            <li>Contratos de locação e garantias</li>
+                            <li>Usucapião e regularização imobiliária</li>
+                            <li>Condomínios e incorporações</li>
+                        </ul>
+                        <span class="area-tag">Imóveis & Propriedade</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Almeida & Barros Advogados Associados. Todos os direitos reservados.</p>
+            <p>Site modelo para escritórios de Advocacia, podendo ser adaptados para Advogados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

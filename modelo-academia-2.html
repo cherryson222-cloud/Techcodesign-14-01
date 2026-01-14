@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.300.0"
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-black text-white">
+  <div id="root"></div>
+  <script type="text/babel" data-type="module">
+    import React, { useState } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { Menu, X, ChevronDown, MapPin, Phone, Mail, Clock, Users, Award, Dumbbell, Heart, Star, Facebook, Linkedin, Instagram, Flame, Waves, Bike, Swords, Music, Zap, Activity, Flower } from 'lucide-react';
+
+    const GymWebsite = () => {
+      const [menuOpen, setMenuOpen] = useState(false);
+      const [activeSection, setActiveSection] = useState('home');
+
+      const scrollToSection = (section) => {
+        setActiveSection(section);
+        setMenuOpen(false);
+        document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      return (
+        <div className="min-h-screen bg-black text-white">
+          {/* Botão Voltar Flutuante (Integrado ao React para consistência visual) */}
+          <a href="portfolio-categories.html" className="fixed top-5 left-5 z-[100] bg-orange-600 text-white px-5 py-2 rounded-full font-bold no-underline shadow-lg hover:bg-orange-700 transition-colors flex items-center gap-2">
+              <i className="fas fa-arrow-left"></i> Voltar
+          </a>
+
+          {/* Header/Navbar */}
+          <nav className="fixed w-full bg-black/95 backdrop-blur-sm z-50 border-b border-orange-500/20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-16">
+                <div className="flex items-center space-x-2">
+                  <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                    <Dumbbell className="w-6 h-6 text-black" />
+                  </div>
+                  <span className="text-2xl font-bold">Fire<span className="text-orange-500">Fitness</span></span>
+                </div>
+                
+                {/* Desktop Menu */}
+                <div className="hidden md:flex space-x-8">
+                  {['home', 'sobre', 'planos', 'horarios', 'modalidades', 'contato'].map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => scrollToSection(item)}
+                      className={`hover:text-orange-500 transition capitalize ${
+                        activeSection === item ? 'text-orange-500' : ''
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+
+                <button className="hidden md:block bg-orange-500 text-black px-6 py-2 rounded-lg font-semibold hover:bg-orange-600 transition">
+                  Área do Aluno
+                </button>
+
+                {/* Mobile Menu Button */}
+                <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden">
+                  {menuOpen ? <X /> : <Menu />}
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Menu */}
+            {menuOpen && (
+              <div className="md:hidden bg-black border-t border-orange-500/20">
+                <div className="px-4 py-4 space-y-3">
+                  {['home', 'sobre', 'planos', 'horarios', 'modalidades', 'contato'].map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => scrollToSection(item)}
+                      className="block w-full text-left py-2 hover:text-orange-500 capitalize"
+                    >
+                      {item}
+                    </button>
+                  ))}
+                  <button className="w-full bg-orange-500 text-black px-6 py-2 rounded-lg font-semibold">
+                    Área do Aluno
+                  </button>
+                </div>
+              </div>
+            )}
+          </nav>
+
+          {/* Hero Section */}
+          <section id="home" className="pt-16 min-h-screen flex items-center bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
+            <div className="absolute inset-0 opacity-10">
+              <div className="absolute top-20 left-20 w-72 h-72 bg-orange-500 rounded-full blur-3xl"></div>
+              <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange-600 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+              <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div className="inline-block bg-orange-500/20 border border-orange-500 rounded-full px-4 py-2 mb-6">
+                    <span className="text-orange-500 font-semibold">🔥 Promoção: 50% OFF no primeiro mês!</span>
+                  </div>
+                  <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    Transforme seu<br />
+                    <span className="text-orange-500">Corpo e Mente</span>
+                  </h1>
+                  <p className="text-xl text-gray-400 mb-8">
+                    Mais de 15 anos transformando vidas através do fitness. Equipamentos de última geração, personal trainers certificados e resultados comprovados.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <button className="bg-orange-500 text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition transform hover:scale-105">
+                      Matricule-se Agora
+                    </button>
+                    <button className="border-2 border-orange-500 text-orange-500 px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-500 hover:text-black transition">
+                      Aula Experimental Grátis
+                    </button>
+                  </div>
+                  <div className="mt-12 grid grid-cols-3 gap-8">
+                    <div>
+                      <div className="text-4xl font-bold text-orange-500">5k+</div>
+                      <div className="text-gray-400">Alunos Ativos</div>
+                    </div>
+                    <div>
+                      <div className="text-4xl font-bold text-orange-500">30+</div>
+                      <div className="text-gray-400">Modalidades</div>
+                    </div>
+                    <div>
+                      <div className="text-4xl font-bold text-orange-500">98%</div>
+                      <div className="text-gray-400">Satisfação</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative hidden md:block">
+                  <div className="w-full h-96 bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl transform rotate-6 absolute"></div>
+                  <div className="w-full h-96 bg-gray-800 rounded-3xl relative z-10 flex items-center justify-center">
+                    <Dumbbell className="w-32 h-32 text-orange-500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Sobre Section */}
+          <section id="sobre" className="py-20 bg-gray-900">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Sobre a <span className="text-orange-500">Fire Fitness</span>
+                </h2>
+                <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+                  Desde 2008, somos referência em fitness e bem-estar, oferecendo infraestrutura completa e profissionais qualificados.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8 mb-16">
+                <div className="bg-black border border-orange-500/20 rounded-xl p-8 hover:border-orange-500 transition">
+                  <Award className="w-12 h-12 text-orange-500 mb-4" />
+                  <h3 className="text-2xl font-bold mb-3">Nossa Missão</h3>
+                  <p className="text-gray-400">
+                    Promover saúde e qualidade de vida através de treinos personalizados e acompanhamento profissional.
+                  </p>
+                </div>
+                <div className="bg-black border border-orange-500/20 rounded-xl p-8 hover:border-orange-500 transition">
+                  <Users className="w-12 h-12 text-orange-500 mb-4" />
+                  <h3 className="text-2xl font-bold mb-3">Estrutura</h3>
+                  <p className="text-gray-400">
+                    3.500m² de área, piscina semiolímpica, sala de spinning, crossfit box e área de musculação completa.
+                  </p>
+                </div>
+                <div className="bg-black border border-orange-500/20 rounded-xl p-8 hover:border-orange-500 transition">
+                  <Heart className="w-12 h-12 text-orange-500 mb-4" />
+                  <h3 className="text-2xl font-bold mb-3">Nossa Equipe</h3>
+                  <p className="text-gray-400">
+                    45 profissionais certificados, incluindo personal trainers, nutricionistas e fisioterapeutas.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-8 md:p-12">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <h3 className="text-3xl font-bold text-black mb-4">
+                      Conheça Nossa Equipe de Elite
+                    </h3>
+                    <p className="text-black/80 mb-6">
+                      Instrutores com certificações internacionais e experiência em preparação de atletas profissionais.
+                    </p>
+                    <button className="bg-black text-orange-500 px-6 py-3 rounded-lg font-bold hover:bg-gray-900 transition">
+                      Ver Equipe Completa
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {['Marcus Silva', 'Ana Costa', 'Pedro Rocha', 'Julia Santos'].map((name) => (
+                      <div key={name} className="bg-black/20 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div className="w-16 h-16 bg-black rounded-full mx-auto mb-3"></div>
+                        <div className="font-bold text-black">{name}</div>
+                        <div className="text-sm text-black/70">Personal Trainer</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Planos Section */}
+          <section id="planos" className="py-20 bg-black">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Planos e <span className="text-orange-500">Preços</span>
+                </h2>
+                <p className="text-xl text-gray-400">Escolha o plano ideal para sua jornada fitness</p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8">
+                {[
+                  { name: 'Básico', price: 'R$ 120', period: 'mensal', features: ['Acesso ilimitado', 'Musculação livre', 'App de treinos', 'Vestiários'] },
+                  { name: 'Premium', price: 'R$ 300', period: 'trimestral', features: ['Tudo do Básico', 'Aulas coletivas', 'Avaliação física', 'Suporte nutricional', '1 aula experimental'], popular: true },
+                  { name: 'Black', price: 'R$ 950', period: 'anual', features: ['Tudo do Premium', 'Personal trainer 2x/semana', 'Fisioterapia', 'Plano alimentar', 'Área VIP', 'Congelamento grátis'] }
+                ].map((plan) => (
+                  <div key={plan.name} className={`relative bg-gray-900 rounded-2xl p-8 border-2 ${plan.popular ? 'border-orange-500' : 'border-gray-800'} hover:border-orange-500 transition`}>
+                    {plan.popular && (
+                      <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span className="bg-orange-500 text-black px-4 py-1 rounded-full text-sm font-bold">
+                          MAIS POPULAR
+                        </span>
+                      </div>
+                    )}
+                    <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
+                    <div className="mb-6">
+                      <span className="text-4xl font-bold text-orange-500">{plan.price}</span>
+                      <span className="text-gray-400">/{plan.period}</span>
+                    </div>
+                    <ul className="space-y-3 mb-8">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start">
+                          <span className="text-orange-500 mr-2">✓</span>
+                          <span className="text-gray-300">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button className={`w-full py-3 rounded-lg font-bold transition ${
+                      plan.popular 
+                        ? 'bg-orange-500 text-black hover:bg-orange-600' 
+                        : 'bg-gray-800 text-white hover:bg-gray-700'
+                    }`}>
+                      Escolher Plano
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-12 text-center">
+                <p className="text-gray-400 mb-4">💳 Aceitamos: Cartão de Crédito, PIX, Boleto e Débito Automático</p>
+                <p className="text-sm text-gray-500">* Valores promocionais válidos para novos alunos até 31/01/2026</p>
+              </div>
+            </div>
+          </section>
+
+          {/* Horários Section */}
+          <section id="horarios" className="py-20 bg-gray-900">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Grade de <span className="text-orange-500">Horários</span>
+                </h2>
+                <p className="text-xl text-gray-400">Aulas ao vivo todos os dias</p>
+              </div>
+
+              <div className="bg-black rounded-2xl border border-orange-500/20 overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-orange-500 text-black">
+                      <tr>
+                        <th className="p-4 text-left font-bold">Horário</th>
+                        <th className="p-4 text-left font-bold">Segunda</th>
+                        <th className="p-4 text-left font-bold">Terça</th>
+                        <th className="p-4 text-left font-bold">Quarta</th>
+                        <th className="p-4 text-left font-bold">Quinta</th>
+                        <th className="p-4 text-left font-bold">Sexta</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-sm">
+                      {[
+                        { time: '06:00', seg: 'HIIT', ter: 'Yoga', qua: 'Spinning', qui: 'Funcional', sex: 'Zumba' },
+                        { time: '07:00', seg: 'Spinning', ter: 'Pilates', qua: 'HIIT', qui: 'Yoga', sex: 'CrossFit' },
+                        { time: '18:00', seg: 'CrossFit', ter: 'HIIT', qua: 'Muay Thai', qui: 'Spinning', sex: 'Funcional' },
+                        { time: '19:00', seg: 'Zumba', ter: 'CrossFit', qua: 'Yoga', qui: 'HIIT', sex: 'Dance Fit' },
+                        { time: '20:00', seg: 'Pilates', ter: 'Spinning', qua: 'CrossFit', qui: 'Zumba', sex: 'HIIT' }
+                      ].map((row, i) => (
+                        <tr key={i} className="border-t border-gray-800 hover:bg-gray-900/50">
+                          <td className="p-4 font-bold text-orange-500">{row.time}</td>
+                          <td className="p-4">{row.seg}</td>
+                          <td className="p-4">{row.ter}</td>
+                          <td className="p-4">{row.qua}</td>
+                          <td className="p-4">{row.qui}</td>
+                          <td className="p-4">{row.sex}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="mt-8 bg-orange-500/10 border border-orange-500/30 rounded-xl p-6">
+                <p className="text-center text-gray-300">
+                  <Clock className="inline w-5 h-5 mr-2" />
+                  <strong>Horário de Funcionamento:</strong> Segunda a Sexta: 05h às 23h | Sábado: 07h às 20h | Domingo: 08h às 14h
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Modalidades Section */}
+          <section id="modalidades" className="py-20 bg-black">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Nossas <span className="text-orange-500">Modalidades</span>
+                </h2>
+                <p className="text-xl text-gray-400">Mais de 30 atividades para você escolher</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {[
+                  { name: 'Musculação', desc: 'Equipamentos Life Fitness e Technogym. Personal trainers disponíveis.', icon: Dumbbell },
+                  { name: 'CrossFit', desc: 'Box completo com certificação CF-L1. Aulas para todos os níveis.', icon: Zap },
+                  { name: 'HIIT', desc: 'Treino intervalado de alta intensidade. Queime até 800 calorias/aula.', icon: Flame },
+                  { name: 'Yoga', desc: 'Hatha, Vinyasa e Power Yoga. Instrutores certificados pela Yoga Alliance.', icon: Flower },
+                  { name: 'Natação', desc: 'Piscina semiolímpica aquecida. Turmas para crianças e adultos.', icon: Waves },
+                  { name: 'Spinning', desc: '30 bikes Schwinn com telemetria. Aulas com música ao vivo.', icon: Bike },
+                  { name: 'Muay Thai', desc: 'Professores com cinturão preto. Treino técnico e conditioning.', icon: Swords },
+                  { name: 'Pilates', desc: 'Solo e com aparelhos. Máximo 6 alunos por turma.', icon: Activity },
+                  { name: 'Zumba', desc: 'Aulas dançantes. Queime calorias se divertindo.', icon: Music }
+                ].map((mod) => (
+                  <div key={mod.name} className="bg-gray-900 rounded-xl p-6 border border-gray-800 hover:border-orange-500 transition group">
+                    <mod.icon className="w-12 h-12 text-orange-500 mb-4 group-hover:scale-110 transition duration-300" />
+                    <h3 className="text-2xl font-bold mb-3 group-hover:text-orange-500 transition">{mod.name}</h3>
+                    <p className="text-gray-400">{mod.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Depoimentos */}
+          <section className="py-20 bg-black">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  O Que Nossos <span className="text-orange-500">Alunos Dizem</span>
+                </h2>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8">
+                {[
+                  { name: 'Carlos Mendes', result: '-18kg em 6 meses', text: 'A Fire Fitness mudou minha vida! Equipe incrível e resultados reais.' },
+                  { name: 'Marina Silva', result: 'Ganho de 5kg de massa', text: 'Personal trainers super atenciosos. Já estou no shape dos sonhos!' },
+                  { name: 'Rafael Costa', result: 'Preparado para maratona', text: 'Consegui correr minha primeira maratona graças ao acompanhamento.' }
+                ].map((depo) => (
+                  <div key={depo.name} className="bg-gray-900 rounded-xl p-8 border border-orange-500/20">
+                    <div className="flex items-center mb-4">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-5 h-5 text-orange-500 fill-orange-500" />
+                      ))}
+                    </div>
+                    <p className="text-gray-300 mb-6 italic">"{depo.text}"</p>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-bold">{depo.name}</div>
+                        <div className="text-sm text-orange-500">{depo.result}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Contato Section */}
+          <section id="contato" className="py-20 bg-gray-900">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Entre em <span className="text-orange-500">Contato</span>
+                </h2>
+                <p className="text-xl text-gray-400">Estamos prontos para te atender</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-12">
+                <div>
+                  <div className="space-y-6 mb-8">
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <MapPin className="w-6 h-6 text-black" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold mb-1">Endereço</h3>
+                        <p className="text-gray-400">Av. Atlântica, 2500 - Centro<br />São Paulo, SP - CEP 01000-000</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Phone className="w-6 h-6 text-black" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold mb-1">Telefone</h3>
+                        <p className="text-gray-400">(11) 3456-7890<br />WhatsApp: (11) 98765-4321</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Mail className="w-6 h-6 text-black" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold mb-1">E-mail</h3>
+                        <p className="text-gray-400">contato@firefitness.com.br<br />atendimento@firefitness.com.br</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-black rounded-xl p-6 border border-orange-500/20">
+                    <h3 className="font-bold mb-4">FAQ - Perguntas Frequentes</h3>
+                    <div className="space-y-4 text-sm">
+                      <div>
+                        <p className="font-semibold text-orange-500 mb-1">Posso congelar meu plano?</p>
+                        <p className="text-gray-400">Sim, oferecemos até 30 dias de congelamento por ano nos planos Premium e Black.</p>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-orange-500 mb-1">Qual o horário de pico?</p>
+                        <p className="text-gray-400">18h às 21h. Recomendamos treinar pela manhã ou após 21h para melhor fluxo.</p>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-orange-500 mb-1">Preciso levar toalha?</p>
+                        <p className="text-gray-400">Fornecemos toalhas para todos os alunos. Basta apresentar sua carteirinha.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black rounded-xl p-8 border border-orange-500/20">
+                  <h3 className="text-2xl font-bold mb-6">Agende sua Aula Experimental</h3>
+                  <form className="space-y-4">
+                    <input
+                      type="text"
+                      placeholder="Seu Nome"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-orange-500 outline-none"
+                    />
+                    <input
+                      type="email"
+                      placeholder="Seu E-mail"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-orange-500 outline-none"
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Seu Telefone"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-orange-500 outline-none"
+                    />
+                    <select className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-orange-500 outline-none">
+                      <option value="">Modalidade de Interesse</option>
+                      <option value="musculacao">Musculação</option>
+                      <option value="crossfit">CrossFit</option>
+                      <option value="hiit">HIIT</option>
+                      <option value="yoga">Yoga</option>
+                      <option value="natacao">Natação</option>
+                    </select>
+                    <textarea
+                      placeholder="Sua Mensagem"
+                      rows="4"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-orange-500 outline-none"
+                    ></textarea>
+                    <button
+                      type="submit"
+                      className="w-full bg-orange-500 text-black py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition transform hover:scale-105"
+                    >
+                      Agendar Aula Grátis
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Tech CoDesign Disclaimer Section */}
+          <section className="py-12 bg-black relative">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-gradient-to-r from-gray-900 to-black border border-orange-500 rounded-2xl p-8 md:p-12 text-center shadow-[0_0_40px_rgba(249,115,22,0.1)]">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-500/10 rounded-full mb-6 border border-orange-500/30">
+                  <Zap className="w-8 h-8 text-orange-500" />
+                </div>
+                <h2 className="text-3xl font-bold mb-4 text-white">
+                  Modelo Desenvolvido por <span className="text-orange-500">Tech CoDesign</span>
+                </h2>
+                <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+                  Este site é um modelo demonstrativo criado para ilustrar o potencial de uma presença digital profissional para academias. Design moderno, alta performance e foco em conversão.
+                </p>
+                <button className="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-orange-500 hover:text-white transition duration-300 flex items-center justify-center gap-2 mx-auto">
+                  <Activity className="w-5 h-5" />
+                  Solicitar Projeto Similar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="bg-black border-t border-orange-500/20 py-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                  <div className="flex items-center space-x-2 mb-4">
+                    <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                      <Dumbbell className="w-6 h-6 text-black" />
+                    </div>
+                    <span className="text-xl font-bold">Fire<span className="text-orange-500">Fitness</span></span>
+                  </div>
+                  <p className="text-gray-400 text-sm">
+                    Transformando vidas através do fitness desde 2008.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-bold mb-4">Links Rápidos</h4>
+                  <ul className="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" className="hover:text-orange-500">Sobre Nós</a></li>
+                    <li><a href="#" className="hover:text-orange-500">Planos</a></li>
+                    <li><a href="#" className="hover:text-orange-500">Modalidades</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold mb-4">Suporte</h4>
+                  <ul className="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" className="hover:text-orange-500">FAQ</a></li>
+                    <li><a href="#" className="hover:text-orange-500">Contato</a></li>
+                    <li><a href="#" className="hover:text-orange-500">Política de Privacidade</a></li>
+                    <li><a href="#" className="hover:text-orange-500">Termos de Uso</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold mb-4">Redes Sociais</h4>
+                  <div className="flex space-x-4">
+                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-orange-500 transition">
+                      <Facebook className="w-5 h-5 text-white" />
+                    </a>
+                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-orange-500 transition">
+                      <Linkedin className="w-5 h-5 text-white" />
+                    </a>
+                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-orange-500 transition">
+                      <Instagram className="w-5 h-5 text-white" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div className="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Fire Fitness. Todos os direitos reservados. | CNPJ: 12.345.678/0001-90</p>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    };
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<GymWebsite />);
+  </script>
+</body>
+</html>
